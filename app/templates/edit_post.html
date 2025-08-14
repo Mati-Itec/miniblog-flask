@@ -1,0 +1,20 @@
+
+{% extends 'base.html' %}
+{% block content %}
+  <h1 class="h3">Editar Post</h1>
+  <form method="post">
+    <div class="mb-3">
+      <label class="form-label">Título</label>
+      <input class="form-control" name="title" maxlength="200" required value="{{ post.title }}">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Contenido</label>
+      <textarea class="form-control" name="content" rows="6" required>{{ post.content }}</textarea>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Categorías (separadas por coma)</label>
+      <input class="form-control" name="categories" value="{{ cats }}">
+    </div>
+    <button class="btn btn-primary">Guardar</button>
+  </form>
+{% endblock %}

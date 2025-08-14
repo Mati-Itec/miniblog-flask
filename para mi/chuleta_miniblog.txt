@@ -1,0 +1,65 @@
+
+==============================
+   Chuleta MiniBlog Flask
+==============================
+
+1. ¿Qué base de datos usaste y cómo la conectaste?
+--------------------------------------------------
+Usé MySQL y configuré la conexión en el archivo .env con la URI:
+mysql+pymysql://usuario:clave@localhost/miniblog
+Flask la lee usando SQLAlchemy para manejar las tablas y relaciones.
+
+2. ¿Cómo creaste las tablas?
+-----------------------------
+- Ejecuté 'flask db init' para iniciar las migraciones.
+- Ejecuté 'flask db migrate -m "initial tables"' para crear la migración inicial.
+- Ejecuté 'flask db upgrade' para aplicar las tablas en MySQL.
+
+3. Relaciones entre modelos
+-----------------------------
+- Usuario → Post: 1 a muchos (un usuario puede tener varios posts).
+- Post → Comentario: 1 a muchos (un post puede tener varios comentarios).
+- Post ↔ Categoría: Muchos a muchos (un post puede tener varias categorías y una categoría estar en varios posts).
+
+4. ¿Qué hace el context_processor?
+-----------------------------------
+Sirve para pasar datos a todas las plantillas de manera automática.
+En este caso, paso la lista de categorías para que cualquier vista las pueda usar
+sin necesidad de volver a consultarlas en cada función.
+
+5. ¿Cómo se cargan datos de ejemplo?
+-------------------------------------
+Con el script 'seed.py', que inserta:
+- Un usuario inicial
+- Varias categorías
+- Algunos posts de prueba
+Esto permite probar el sistema rápidamente.
+
+6. ¿Cómo agregar un post nuevo?
+--------------------------------
+- Iniciar sesión con un usuario registrado.
+- Ir a 'Nuevo Post', escribir título, contenido y seleccionar categorías.
+- Guardar el post; se asocia automáticamente al usuario logueado.
+
+7. ¿Cómo editar o eliminar un post?
+------------------------------------
+Desde la vista del post, si sos el autor, aparecen los botones 'Editar' y 'Eliminar'.
+Estas rutas están protegidas para que solo el autor pueda usarlas.
+
+8. Librerías usadas
+--------------------
+- Flask
+- Flask-SQLAlchemy
+- Flask-Migrate
+- Flask-Login
+- PyMySQL
+
+9. Comandos útiles
+-------------------
+- flask run (inicia el servidor)
+- flask db migrate -m "mensaje" (genera migración)
+- flask db upgrade (aplica migraciones)
+- python seed.py (carga datos de prueba)
+
+======================================
+TIP: Si te preguntan por qué usaste context_processor, respondé que es para no repetir código en las vistas.

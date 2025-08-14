@@ -1,0 +1,12 @@
+Pasos rápidos
+python -m venv .venv && source .venv/bin/activate (Windows: .venv\Scripts\activate)
+
+pip install -r requirements.txt
+
+Copiá .env.example a .env y ajustá SQLALCHEMY_DATABASE_URI (ej.: mysql+pymysql://usuario:clave@localhost/miniblog).
+
+flask db init && flask db migrate -m "initial tables" && flask db upgrade
+
+python seed.py (opcional, carga tus posts y categorías)
+
+flask run → http://127.0.0.1:5000

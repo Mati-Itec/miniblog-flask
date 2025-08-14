@@ -1,0 +1,44 @@
+
+{% extends 'base.html' %}
+{% block content %}
+  <article class="mb-4">
+    <h1 class="h3">{{ post.title }}</h1>
+    <p class="text-muted">por {{ post.author.username }} — {{ post.created_at.strftime('%d/%m/%Y %H:%M') }}</p>
+    <div class="mb-2">
+      {% for c in post.categories %}
+        <a class="badge text-bg-secondary text-decoration-none" href="{{ url_for('blog.index', cat=c.name) }}">{{ c.name }}</a>
+      {% endfor %}
+    </div>
+    <p style="white-space: pre-wrap;">{{ post.content }}</p>
+    {% if current_user.is_authenticated and current_user.id == post.author.id %}
+      <a href="{{ url_for('blog.edit_post', post_id=post.id) }}" class="btn btn-sm btn-outline-secondary">Editar</a>
+      <form action="{{ url_for('blog.delete_post', post_id=post.id) }}" method="post" class="d-inline" onsubmit="return confirm('¿Eliminar post?');">
+        <button class="btn btn-sm btn-outline-danger">Eliminar</button>
+      </form>
+    {% endif %}
+  </article>
+
+  <section>
+    <h2 class="h5">Comentarios ({{ post.comments|length }})</h2>
+    {% if current_user.is_authenticated %}
+    <form method="post" class="mb-3">
+      <textarea class="form-control mb-2" name="content" rows="3" placeholder="Escribe un comentario..."></textarea>
+      <button class="btn btn-primary btn-sm">Comentar</button>
+    </form>
+    {% else %}
+      <p><a href="{{ url_for('auth.login') }}">Inicia sesión</a> para comentar.</p>
+    {% endif %}
+
+    {% for c in post.comments|sort(attribute='created_at', reverse=True) %}
+      <div class="border rounded p-2 mb-2">
+        <div class="small text-muted">{{ c.author.username }} — {{ c.created_at.strftime('%d/%m/%Y %H:%M') }}</div>
+        <div style="white-space: pre-wrap;">{{ c.content }}</div>
+        {% if current_user.is_authenticated and (current_user.id == c.author.id or current_user.id == post.author.id) %}
+          <form action="{{ url_for('blog.delete_comment', comment_id=c.id) }}" method="post" class="mt-1">
+            <button class="btn btn-sm btn-outline-danger">Eliminar</button>
+          </form>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </section>
+{% endblock %}
